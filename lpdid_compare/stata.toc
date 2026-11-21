@@ -1,0 +1,3 @@
+v 3
+d Personal Stata programs (Jerg Gutmann)
+p lpdid_compare Two lpdid models in one event-study plot (beta)

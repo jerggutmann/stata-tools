@@ -12,6 +12,7 @@ body:
         - dcdh_compare
         - dcdh_plot
         - did2s_plot
+        - lpdid_compare
         - lpdid_plot
     validations:
       required: true

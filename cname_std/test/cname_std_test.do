@@ -112,6 +112,66 @@ assert cname[16] == "Greece"
 capture noisily cname_std_add "Foo" "Not A Country", file("_extra.csv")
 assert _rc == 198
 
+* ---- 7. prefilled issue link for unrecognized spellings
+use _t.dta, clear
+cname_std, quiet
+assert strpos(`"`r(suggest_url)'"', "issues/new?template=cname_std_spelling.yml&spellings=") > 0
+assert strpos(`"`r(suggest_url)'"', "Atlantis") > 0
+replace cname = "Germany"
+cname_std, quiet
+assert `"`r(suggest_url)'"' == ""
+
+* ---- 8. names -> codes
+use _t.dta, clear
+cname_std, new(iso3) tocode(iso3) marker
+assert iso3[1] == "DEU" & iso3[2] == "DEU" & iso3[3] == "KOR" & iso3[4] == "PRK"
+assert iso3[9] == "CZE" & iso3[10] == "SCG" & iso3[13] == "PSE" & iso3[18] == "RUS" & iso3[19] == "VDR"
+assert iso3[5] == "" & iso3[14] == "" & iso3[16] == "" & iso3[20] == ""
+assert iso3_marker[1] == 1 & iso3_marker[5] == 3 & iso3_marker[14] == 4 & iso3_marker[16] == 2 & missing(iso3_marker[20])
+assert r(N_nocode) == 2
+cname_std, new(ccode) tocode(cownum) marker
+assert ccode[1] == 255 & ccode[2] == 255 & ccode[3] == 732 & ccode[9] == 316 & ccode[10] == 345 & ccode[18] == 365 & ccode[19] == 816
+assert missing(ccode[7]) & ccode_marker[7] == 4
+assert "`: label (ccode) 345'" == "Serbia"
+cname_std, new(ccode_alt) tocode(cownum) alt(germany czechoslovakia ussr)
+assert ccode_alt[2] == 260 & ccode_alt[9] == 315 & ccode_alt[18] == 365
+cname_std, new(iso3_alt) tocode(iso3) alt(czechoslovakia ussr)
+assert iso3_alt[9] == "CSK" & iso3_alt[18] == "SUN"
+capture noisily cname_std, tocode(iso3)
+assert _rc == 198
+capture noisily cname_std, new(x) tocode(iso2)
+assert _rc == 198
+capture noisily cname_std, new(x) tocode(iso3) fromcode(iso3)
+assert _rc == 198
+
+* ---- 9. codes -> names
+cname_std, varname(ccode) new(back) fromcode(cownum) marker
+assert back[1] == "Germany" & back[3] == "Korea, South" & back[9] == "Czechia" & back[10] == "Serbia"
+assert back[18] == "Russia" & back[19] == "Vietnam" & missing(back_marker[7])
+cname_std, varname(ccode_alt) new(back_alt) fromcode(cownum) alt(germany)
+assert back_alt[2] == "Germany, West"
+cname_std, new(cowc) tocode(cow)
+assert cowc[10] == "YUG"
+cname_std, varname(cowc) new(back_cow) fromcode(cow)
+assert back_cow[10] == "Serbia and Montenegro" & back_cow[18] == "Russia"
+clear
+input str6 code
+" deu "
+"sun"
+"BUR"
+"XKX"
+""
+end
+cname_std, varname(code) new(name) fromcode(iso3) marker
+assert name[1] == "Germany" & name[2] == "Russia" & name[3] == "Myanmar" & name[4] == "" & name[5] == ""
+assert name_marker[4] == 2 & missing(name_marker[5]) & r(N_unmatched) == 1
+cname_std, varname(code) new(name2) fromcode(iso3) alt(ussr)
+assert name2[2] == "USSR"
+capture noisily cname_std, varname(code) new(x) fromcode(cownum)
+assert _rc == 109
+capture noisily cname_std, new(x) fromcode(iso3)
+assert _rc == 198
+
 erase _t.dta
 erase _extra.csv
 display as result "all tests passed"

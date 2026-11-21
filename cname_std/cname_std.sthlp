@@ -1,5 +1,5 @@
 {smcl}
-{* *! version 0.2.3  12oct2026  Jerg Gutmann}{...}
+{* *! version 0.3.0  21nov2026  Jerg Gutmann}{...}
 {vieweralsosee "cname_std_add" "help cname_std_add"}{...}
 {vieweralsosee "kountry" "help kountry"}{...}
 {viewerjumpto "Syntax" "cname_std##syntax"}{...}
@@ -9,6 +9,7 @@
 {viewerjumpto "Remarks" "cname_std##remarks"}{...}
 {viewerjumpto "Modifying the dictionary" "cname_std##dictionary"}{...}
 {viewerjumpto "Conventions" "cname_std##conventions"}{...}
+{viewerjumpto "Country codes" "cname_std##codes"}{...}
 {viewerjumpto "Stored results" "cname_std##results"}{...}
 {title:Title}
 
@@ -33,8 +34,12 @@
 {synopt:{opt noproper}}do not capitalize names that are not recognized{p_end}
 {synopt:{opt extra(filename)}}read an additional dictionary{p_end}
 
+{syntab:Country codes}
+{synopt:{opt to:code(type)}}write the code of each standardized name to {opt new()}; {it:type} is {cmd:iso3}, {cmd:isonum}, {cmd:cow} or {cmd:cownum}{p_end}
+{synopt:{opt from:code(type)}}read {opt varname()} as codes of {it:type} and write the standardized names to {opt new()}{p_end}
+
 {syntab:Output}
-{synopt:{opt mark:er}}create {it:target}{cmd:_marker} (0 unchanged, 1 changed, 2 not recognized, 3 ambiguous){p_end}
+{synopt:{opt mark:er}}create {it:target}{cmd:_marker} (0 unchanged, 1 changed, 2 not recognized, 3 ambiguous; with codes, see {help cname_std##codes:Country codes}){p_end}
 {synopt:{opt qui:et}}suppress the report{p_end}
 {synoptline}
 {p2colreset}{...}
@@ -54,6 +59,9 @@ It first cleans each entry (unusual blanks and a leading "The" removed, trimmed,
 It then looks the entry up in a dictionary of about 2,000 known spellings
 and replaces each recognized entry by one standard name.
 Entries that are not in the dictionary are only cleaned and are listed after the run.{p_end}
+
+{pstd}With {opt tocode()} or {opt fromcode()}, the command translates standardized names into one of four country codes,
+or such codes into standardized names; see {help cname_std##codes:Country codes}.{p_end}
 
 {pstd}Spellings are compared in a normalized form: case, accents, punctuation, spaces and "the" are ignored.
 "Bahamas, The", "the bahamas" and "BAHAMAS" are therefore the same spelling.{p_end}
@@ -98,6 +106,20 @@ They are still trimmed.{p_end}
 {phang}{opt extra(filename)} reads an additional dictionary in the same format as {cmd:cname_std_dict.csv}.
 Its entries take precedence over everything else.{p_end}
 
+{dlgtab:Country codes}
+
+{phang}{opt tocode(type)} writes the code of type {it:type} for each standardized name to a new variable;
+{opt new(newvar)} is required.
+The names are standardized as usual (including {opt alt()} and {opt extra()}), but the new variable holds codes instead of names.
+Names that are recognized but have no code of this type, and names that are not recognized, get a missing code.{p_end}
+
+{phang}{opt fromcode(type)} treats {opt varname()} as a variable of codes of type {it:type}
+and writes the corresponding standardized names to a new variable;
+{opt varname()} and {opt new(newvar)} are required.
+{opt alt()} is applied to the names; {opt extra()} and {opt noproper} cannot be combined with {opt fromcode()}.{p_end}
+
+{phang}{opt tocode()} and {opt fromcode()} cannot be combined; the command does not convert one code into another.{p_end}
+
 {dlgtab:Output}
 
 {phang}{opt marker} creates the variable {it:target}{cmd:_marker}, where {it:target} is the variable that holds the result.
@@ -112,7 +134,8 @@ The values are:{p_end}
 {p2colreset}{...}
 
 {pstd}Entries with value 2 are the spellings to add to the dictionary.
-{opt replace} also overwrites an existing marker variable.{p_end}
+{opt replace} also overwrites an existing marker variable.
+With {opt tocode()} or {opt fromcode()} the values differ slightly, see {help cname_std##codes:Country codes}.{p_end}
 
 {phang}{opt quiet} suppresses the report.{p_end}
 
@@ -142,6 +165,13 @@ The values are:{p_end}
 {pstd}Keep West Germany and the USSR as separate entries{p_end}
 {phang2}{stata "cname_std, alt(germany ussr)":. cname_std, alt(germany ussr)}{p_end}
 
+{pstd}Add ISO alpha-3 codes and COW numbers in two new variables (one code type per run){p_end}
+{phang2}{stata "cname_std, new(iso3) tocode(iso3)":. cname_std, new(iso3) tocode(iso3)}{p_end}
+{phang2}{stata "cname_std, new(ccode) tocode(cownum)":. cname_std, new(ccode) tocode(cownum)}{p_end}
+
+{pstd}Translate the COW numbers back into standardized names{p_end}
+{phang2}{stata "cname_std, varname(ccode) new(cname_cow) fromcode(cownum)":. cname_std, varname(ccode) new(cname_cow) fromcode(cownum)}{p_end}
+
 {pstd}Teach the command a new spelling, then run it again; {cmd:cname_std_add} changes a file in your PERSONAL directory, so this line is not clickable{p_end}
 {phang2}{cmd:. cname_std_add "Netherlands, The" "Netherlands"}{p_end}
 {phang2}{stata "cname_std":. cname_std}{p_end}
@@ -155,7 +185,7 @@ The values are:{p_end}
 {pstd}The idea of a spelling dictionary follows {cmd:kountry} by Rafal Raciborski (available from SSC).
 The dictionary combines the spellings of {cmd:kountry} with an own list
 and German, French and Spanish names.
-{cmd:cname_std} does not convert between country codes, for that use {cmd:kountry}.{p_end}
+{cmd:cname_std} translates names into four country codes and back, but does not convert one code into another; for that use {cmd:kountry}.{p_end}
 
 {pstd}The two sections below describe how to extend the dictionary and which conventions it follows.{p_end}
 
@@ -178,8 +208,10 @@ The standard name must already exist in the dictionary, otherwise the command st
 Create a file in the format below and pass it with {opt extra(filename)}.{p_end}
 
 {phang}3. {bf:The package dictionary.}
-Suggest new spellings at {browse "https://github.com/jerggutmann/stata-tools/issues"};
-they enter the package dictionary with the next update.{p_end}
+The report ends with a link that opens a GitHub issue prefilled with the unrecognized spellings
+(also stored in {cmd:r(suggest_url)}); adding the standard names is optional.
+Spellings can also be suggested at {browse "https://github.com/jerggutmann/stata-tools/issues"}.
+They enter the package dictionary with the next update.{p_end}
 
 {pstd}Entries of {cmd:extra()} override your PERSONAL file, and both override the package dictionary.
 If one file contains the same spelling with two different standard names, the command stops with error 498.{p_end}
@@ -249,22 +281,87 @@ Names in English, German, French and Spanish are recognized.
 Regions and aggregates ("Africa", "OECD Members") are not part of the dictionary; they are only cleaned.{p_end}
 
 
+{marker codes}{...}
+{title:Country codes}
+
+{pstd}Four code types are available:{p_end}
+
+{p2colset 9 20 22 2}{...}
+{p2col:{cmd:iso3}}ISO 3166-1 alpha-3, e.g. {cmd:DEU}{p_end}
+{p2col:{cmd:isonum}}ISO 3166-1 numeric, e.g. {cmd:276}{p_end}
+{p2col:{cmd:cow}}Correlates of War state abbreviation, e.g. {cmd:GMY}{p_end}
+{p2col:{cmd:cownum}}Correlates of War state number ({cmd:ccode}), e.g. {cmd:255}{p_end}
+{p2colreset}{...}
+
+{pstd}{bf:Sources.} ISO 3166-1, including the withdrawn codes of ISO 3166-3 that have not been reassigned
+(e.g. {cmd:DDR}, {cmd:SUN}, {cmd:CSK}, {cmd:YUG}, numeric 280 for West Germany);
+Correlates of War Project, State System Membership List, v2024.
+Only official codes are included; unofficial codes such as {cmd:XKX} for Kosovo are not recognized.{p_end}
+
+{pstd}{bf:Codes follow the standardized names.} Codes are allocated the same way as names:
+a name gets the code of the state it stands for after standardization.
+With the default conventions, West Germany gets the code of Germany (COW 255, not 260) and Czechoslovakia that of Czechia;
+with {opt alt(germany czechoslovakia)} they get their own codes (COW 260 and 315).
+In the other direction, a code gets the name it stands for under the same conventions;
+if it stands for several standardized names, it gets the latest one,
+e.g. COW 345 gives "Serbia", COW {cmd:YUG} and ISO 891 "Serbia and Montenegro", and COW 365 "Russia".
+Likewise, a name that had several codes of the same type over time gets the latest one
+(e.g. "Yugoslavia" gets ISO 891, not 890, and "Sudan" 729, not 736); the older codes are still recognized by {opt fromcode()}.
+Historical codes of the same state are recognized too, e.g. COW 260 gives "Germany" (or "Germany, West" with {opt alt(germany)})
+and ISO {cmd:BUR} gives "Myanmar".
+Notes after the report list the observations concerned, in the same form in both directions:{p_end}
+
+{p2colset 9 66 68 2}{...}
+{p2col:{cmd:West Germany -> 255 (Germany)}}historical state, code of its standardized name{p_end}
+{p2col:{cmd:Yugoslavia -> 891 (also 890)}}name with several codes, latest code{p_end}
+{p2col:{cmd:CSK -> Czechia}}code of a historical state, its standardized name{p_end}
+{p2col:{cmd:345 -> Serbia (also Serbia and Montenegro, Yugoslavia)}}code with several names, latest name{p_end}
+{p2colreset}{...}
+
+{pstd}{bf:Input and output.} Numeric codes ({cmd:isonum}, {cmd:cownum}) must be stored in a numeric variable;
+the new variable is numeric too and gets a value label with the standardized names (named like the new variable).
+Alphabetic codes are trimmed and capitalized before they are looked up; the new variable is a string.{p_end}
+
+{pstd}{bf:Report and marker.} With {opt tocode()}, the report lists the names that are not recognized
+and, separately, the names that are recognized but have no code of the chosen type (e.g. "England" or territories without a COW code).
+With {opt fromcode()}, it lists the codes that are not recognized.
+The values of {opt marker} are:{p_end}
+
+{p2colset 9 17 19 2}{...}
+{p2col:1}code found ({opt tocode()}) or name found ({opt fromcode()}){p_end}
+{p2col:2}not recognized{p_end}
+{p2col:3}ambiguous name, no code ({opt tocode()} only){p_end}
+{p2col:4}recognized, but no code of this type ({opt tocode()} only){p_end}
+{p2colreset}{...}
+
+{pstd}Empty or missing entries get a missing marker.
+How a name was spelled does not matter for the marker.{p_end}
+
+{pstd}{bf:Code table.} The codes are part of the command and are updated with new versions of the package;
+unlike the spelling dictionary, they cannot be extended by users.{p_end}
+
+
 {marker results}{...}
 {title:Stored results}
 
-{pstd}{cmd:cname_std} stores the following in {cmd:r()}:{p_end}
+{pstd}{cmd:cname_std} stores the following in {cmd:r()}.
+With {opt fromcode()}, only {cmd:r(N_recognized)}, {cmd:r(N_unmatched)}, {cmd:r(unmatched)} and {cmd:r(varname)} are stored, and they refer to codes.{p_end}
 
 {synoptset 22 tabbed}{...}
 {syntab:Scalars}
 {synopt:{cmd:r(N_recognized)}}observations with a recognized name{p_end}
-{synopt:{cmd:r(N_changed)}}observations whose entry changed{p_end}
+{synopt:{cmd:r(N_changed)}}observations whose entry changed (not with codes){p_end}
+{synopt:{cmd:r(N_coded)}}observations that got a code ({opt tocode()} only){p_end}
+{synopt:{cmd:r(N_nocode)}}observations recognized but without a code ({opt tocode()} only){p_end}
 {synopt:{cmd:r(N_ambiguous)}}observations with an ambiguous name{p_end}
 {synopt:{cmd:r(N_greatbritain)}}observations "Great Britain"{p_end}
 {synopt:{cmd:r(N_unmatched)}}non-empty observations not found in the dictionary{p_end}
 
 {syntab:Macros}
-{synopt:{cmd:r(unmatched)}}distinct unrecognized names{p_end}
+{synopt:{cmd:r(unmatched)}}distinct unrecognized names (or codes with {opt fromcode()}){p_end}
+{synopt:{cmd:r(nocode)}}distinct names without a code ({opt tocode()} only){p_end}
 {synopt:{cmd:r(ambiguous)}}distinct ambiguous names{p_end}
+{synopt:{cmd:r(suggest_url)}}link to a GitHub issue prefilled with the unrecognized names (empty if all are recognized){p_end}
 {synopt:{cmd:r(varname)}}name of the variable that holds the result{p_end}
 {p2colreset}{...}
 

@@ -1,8 +1,8 @@
 v 3
 d cname_std - Standardize spellings of country names
 d Jerg Gutmann
-d Version 0.2.3 (beta). Replaces or adds a variable with standardized country names, using the plain-text dictionary cname_std_dict.csv (extendable by the user). Requires Stata 16 or newer.
-d Distribution-Date: 20261101
+d Version 0.3.0 (beta). Replaces or adds a variable with standardized country names, using the plain-text dictionary cname_std_dict.csv (extendable by the user), and translates the names into ISO and COW country codes and back. Requires Stata 16 or newer.
+d Distribution-Date: 20261121
 f cname_std.ado
 f cname_std_add.ado
 f cname_std.sthlp

@@ -13,11 +13,12 @@ All commands require Stata 16 or newer. The plot commands also require the estim
 | [`dcdh_compare`](#dcdh_compare) | runs two `did_multiplegt_dyn` models and plots both in one figure, same layout as `dcdh_plot` |
 | [`dcdh_plot`](#dcdh_plot) | event-study plot after `did_multiplegt_dyn` |
 | [`did2s_plot`](#did2s_plot) | event-study plot after `did2s`, same layout as `dcdh_plot` |
+| [`lpdid_compare`](#lpdid_compare) | runs two `lpdid` models and plots both in one figure, same layout as `lpdid_plot` |
 | [`lpdid_plot`](#lpdid_plot) | event-study plot after `lpdid`, same layout as `dcdh_plot` |
 
 ## cname_std
 
-Version 0.2.3 (beta). Package folder: [`cname_std/`](cname_std/).
+Version 0.3.0 (beta). Package folder: [`cname_std/`](cname_std/).
 
 Standardizes the spelling of countries and some frequently covered territories in a string variable. The primary purpose of this is preparing cross-country datasets for seamless merging. A dictionary of about 2,000 spellings (English, German, French, Spanish, and an own list of spellings and misspellings collected over years; plus the spellings known from `kountry`) is matched ignoring case, accents, punctuation, and spaces. Names that are not found are only trimmed and capitalized and are reported back to the user, so the dictionary can be extended step by step.
 
@@ -39,6 +40,8 @@ cname_std, new marker                    // result in cname_new, flag in cname_n
 cname_std, varname(country) new(iso_name)
 cname_std, alt(germany ussr)             // switch historical conventions
 cname_std_add "Netherlands, The" "Netherlands"   // add a spelling to your personal dictionary
+cname_std, new(iso3) tocode(iso3)        // ISO alpha-3 code of each standardized name
+cname_std, varname(ccode) new(country) fromcode(cownum)   // COW numbers into standardized names
 ```
 
 `marker` is 0 (recognized, unchanged), 1 (changed), 2 (not recognized, only cleaned) or 3 (ambiguous, not standardized, e.g. "Kongo" or "Virgin Islands"). Filter on 2 to find spellings that belong in the dictionary.
@@ -47,9 +50,13 @@ cname_std_add "Netherlands, The" "Netherlands"   // add a spelling to your perso
 
 The command standardizes spellings. West Germany is considered Germany, the USSR is Russia, Czechoslovakia is Czechia, plain "Korea" is South Korea. North and South Korea, Vietnam, and Yemen, as well as East Germany keep separate names. Serbia, Montenegro, Serbia and Montenegro, and Yugoslavia are separate; Great Britain, England, Wales, and the United Kingdom are separate (a note is shown if "Great Britain" occurs). The complete list and all options are in `help cname_std`.
 
+### Country codes
+
+`tocode()` writes the code of each standardized name, `fromcode()` translates codes into standardized names. Four code types are available: ISO 3166-1 alpha-3 (`iso3`) and numeric (`isonum`), and the Correlates of War abbreviation (`cow`) and number (`cownum`, v2024). Codes are allocated the same way as names: with the default conventions, West Germany gets the code of Germany. A code that stands for several standardized names gets the latest one (e.g. COW 345 is Serbia), and a name that had several codes gets the latest (e.g. Sudan is ISO 729, not 736). Withdrawn ISO codes and historical COW codes are recognized by `fromcode()`; unofficial codes (e.g. `XKX` for Kosovo) are not. Numeric codes must be stored in numeric variables and get a value label with the standardized names. One code type per run; codes are not converted into other codes.
+
 ### Adding spellings
 
-Spellings that are not recognized (marker==2) can be added to a personal dictionary with `cname_std_add`; it is read automatically and survives updates. Suggestions for the general dictionary are welcome as [GitHub issues](https://github.com/jerggutmann/stata-tools/issues).
+Spellings that are not recognized (marker==2) can be added to a personal dictionary with `cname_std_add`; it is read automatically and survives updates. Suggestions for the general dictionary are welcome as [GitHub issues](https://github.com/jerggutmann/stata-tools/issues); the report of `cname_std` ends with a link that opens an issue prefilled with the unrecognized spellings.
 
 ## csdid_event_plot
 
@@ -217,6 +224,31 @@ Event time -1 is the baseline and plotted as zero if it is the omitted reference
 With dummy variables, `after(P#_treat)` adds a block of post-treatment dummies (`P1_treat` is the first period after the end of treatment) directly to the right of the treatment periods, labeled +1, +2, ...; `nafter()` limits it, `avgafter` adds its average line, `shade` covers only the treatment area, and `pvalues`/`pnote` report the post-treatment average and separate joint tests. Example: `did2s_plot, lead(F#_treat) lag(L#_treat) after(P#_treat) pre(5) avg avgafter shade`.
 
 `sdof(sample)`, `sdof(untreated)` and `sdof(nyt)` express the estimates in standard deviations of the `did2s` outcome: in the whole `did2s` sample, among untreated observations, or among never- and not-yet-treated observations (the latter requires `id()` and `time()`). The outcome and treatment variable are read from `e(cmdline)` unless `y()` or `treatment()` is given, and `sdif()` adds a condition on the observations used; the command prints the standard deviation used. With `within` (and `id()`, `time()`), the standard deviation is taken after removing unit and time means in the chosen sample. Not available if `did2s` was run with `unit()`.
+
+## lpdid_compare
+
+Version 0.1.0 (beta). Package folder: [`lpdid_compare/`](lpdid_compare/).
+
+Runs two `lpdid` estimations and draws both event studies in one plot with the layout and options of `lpdid_plot` and `dcdh_compare`. Each model is a complete `lpdid` specification in parentheses, so the models can differ in outcome, treatment, sample, controls, windows or options. The graphs of `lpdid` are kept as `lp_m1` and `lp_m2`, the joint graph as `lp_compare`, and both results are stored with `estimates store` (`lp_m1`, `lp_m2`; model 1 is active afterwards).
+
+**This is a beta version. Please check results against the `lpdid` output and report problems via GitHub issues.**
+
+### Installation
+
+```stata
+net install lpdid_compare, from("https://raw.githubusercontent.com/jerggutmann/stata-tools/main/lpdid_compare/") replace
+```
+
+Run `ado update lpdid_compare, update` to update. Remove with `ado uninstall lpdid_compare`.
+
+### Usage
+
+```stata
+use http://fmwww.bc.edu/repec/bocode/l/lpdidtestdata1.dta, clear
+lpdid_compare (Y, time(time) unit(unit) treat(treat) pre(5) post(10) pooled) (Y, time(time) unit(unit) treat(treat) pre(5) post(10) pooled rw), lbl1("variance-weighted") lbl2("equally weighted") avg avgpre pvalues
+```
+
+The plot covers the longer of the two pre- and post-treatment windows; `showpre()` and `showpost()` limit it as in `lpdid_plot`. Confidence intervals and p-values are those stored by `lpdid` for each model; `normalci` or `level()` switches to normal-based ones, announced by a note. The average lines and p-values (`avg`, `avgpre`, `pvalues`, `pnote`) need the option `pooled` in both models. `fast` adds `nograph` to every model that does not have it, so that `lpdid` draws no graphs of its own; only the joint graph is drawn. All other options are those of `dcdh_compare` (one or two values for `scale()`/`pctof()`, model-specific labels, colors, markers and line patterns, `stub()`, `redraw`). There is no test of the difference between the models. Details: `help lpdid_compare`.
 
 ## lpdid_plot
 
