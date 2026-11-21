@@ -1,4 +1,4 @@
-*! csdid_event_plot 0.2.1  12oct2026  Jerg Gutmann
+*! csdid_event_plot 0.2.2  21nov2026  Jerg Gutmann
 *! Event-study plot after csdid (estat event); same layout as dcdh_plot, lpdid_plot and did2s_plot
 program define csdid_event_plot, rclass
 	version 16
@@ -125,15 +125,9 @@ program define csdid_event_plot, rclass
 		local usel 0
 	}
 	local cireason
-	if "`normalci'" != "" {
-		local cireason "normalci specified"
-	}
-	else if "`level'" != "" {
-		local cireason "level() specified"
-	}
-	if `cll' >= . | `cul' >= . {
-		local cireason "r(table) has no ll/ul"
-	}
+	if "`normalci'" != "" local cireason "normalci specified"
+	else if "`level'" != "" local cireason "level() specified"
+	else if `cll' >= . | `cul' >= . local cireason "r(table) has no ll/ul"
 	* normal intervals without level(): 95, the default level of csdid
 	if "`level'" == "" {
 		local level = 95
@@ -418,6 +412,7 @@ program define csdid_event_plot, rclass
 	local lo = min(`lo', 0)
 	local hi = max(`hi', 0)
 	local rng  = `hi' - `lo'
+	if `rng' <= 0 local rng = 1
 	local base = 10^(floor(log10(`rng'/6)))
 	local step = `base'
 	foreach m in 1 2 2.5 5 10 {

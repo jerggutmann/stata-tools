@@ -1,4 +1,4 @@
-*! did2s_plot 0.3.3  12oct2026  Jerg Gutmann
+*! did2s_plot 0.3.4  21nov2026  Jerg Gutmann
 *! Event-study plot after did2s; same layout as dcdh_plot and lpdid_plot; optional post-treatment block and standard-deviation units
 program define did2s_plot
 	version 16
@@ -456,7 +456,7 @@ program define did2s_plot
 			local s3 : display string(`pafter', "`fmt'")
 			di as text %-30s "Average effect: post-treatment" as result %10s "`s1'" %10s "`s2'" %10s "`s3'"
 		}
-		if `npre' >= 2 {
+		if `npre' >= 1 {
 			local s1 : display string(`bpre', "`fmt'")
 			local s2 : display string(`sepre', "`fmt'")
 			local s3 : display string(`ppre', "`fmt'")
@@ -578,6 +578,7 @@ program define did2s_plot
 	local lo = min(`lo', 0)
 	local hi = max(`hi', 0)
 	local rng  = `hi' - `lo'
+	if `rng' <= 0 local rng = 1
 	local base = 10^(floor(log10(`rng'/6)))
 	local step = `base'
 	foreach m in 1 2 2.5 5 10 {

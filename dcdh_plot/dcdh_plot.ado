@@ -1,4 +1,4 @@
-*! dcdh_plot 0.4.1  12oct2026  Jerg Gutmann
+*! dcdh_plot 0.4.2  21nov2026  Jerg Gutmann
 *! Event-study plot after did_multiplegt_dyn (single event)
 program define dcdh_plot
 	version 16
@@ -228,7 +228,7 @@ program define dcdh_plot
 		gen b  = .
 		gen se = .
 		local i = 0
-		* x-axis: baseline at -1, placebo l at -(l+1), effect l at l-1 (as in es_plot)
+		* x-axis: baseline at -1, placebo l at -(l+1), effect l at l-1 (as in lpdid_plot, csdid_event_plot and did2s_plot)
 		forvalues l = `showplacebo'(-1)1 {
 			local ++i
 			replace x         = -(`l' + 1)               in `i'
@@ -304,6 +304,7 @@ program define dcdh_plot
 	local lo = min(`lo', 0)
 	local hi = max(`hi', 0)
 	local rng  = `hi' - `lo'
+	if `rng' <= 0 local rng = 1
 	local base = 10^(floor(log10(`rng'/6)))
 	local step = `base'
 	foreach m in 1 2 2.5 5 10 {

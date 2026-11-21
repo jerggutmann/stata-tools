@@ -1,4 +1,4 @@
-*! lpdid_plot 0.2.0  11oct2026  Jerg Gutmann
+*! lpdid_plot 0.2.1  21nov2026  Jerg Gutmann
 *! Event-study plot after lpdid; same layout as dcdh_plot
 program define lpdid_plot
 	version 16
@@ -335,6 +335,7 @@ program define lpdid_plot
 	local lo = min(`lo', 0)
 	local hi = max(`hi', 0)
 	local rng  = `hi' - `lo'
+	if `rng' <= 0 local rng = 1
 	local base = 10^(floor(log10(`rng'/6)))
 	local step = `base'
 	foreach m in 1 2 2.5 5 10 {

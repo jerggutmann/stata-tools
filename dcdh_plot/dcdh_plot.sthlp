@@ -1,5 +1,5 @@
 {smcl}
-{* *! version 0.4.1  12oct2026  Jerg Gutmann}{...}
+{* *! version 0.4.2  21nov2026  Jerg Gutmann}{...}
 {vieweralsosee "did_multiplegt_dyn" "help did_multiplegt_dyn"}{...}
 {vieweralsosee "[G-2] graph twoway" "help twoway"}{...}
 {vieweralsosee "[G-2] graph export" "help graph_export"}{...}

@@ -60,7 +60,7 @@ Spellings that are not recognized (marker==2) can be added to a personal diction
 
 ## csdid_event_plot
 
-Version 0.2.1 (beta). Package folder: [`csdid_event_plot/`](csdid_event_plot/).
+Version 0.2.2 (beta). Package folder: [`csdid_event_plot/`](csdid_event_plot/).
 
 Event-study plot after `csdid` (Callaway and Sant'Anna; Stata implementation by Rios-Avila, Sant'Anna and Callaway, written for version 1.81). Counterpart of `dcdh_plot`, `lpdid_plot` and `did2s_plot` with the same layout, axis positions, defaults and options. It plots the table of `estat event` (`Tm#`, `Tp#`, `Pre_avg`, `Post_avg`). The name differs from `csdid_plot`, which belongs to the `csdid` package itself and is not touched by this package.
 
@@ -116,13 +116,13 @@ The plot covers the longer of the two event-time ranges. Confidence intervals ar
 
 ## dcdh_plot
 
-Version 0.4.1 (beta). Package folder: [`dcdh_plot/`](dcdh_plot/).
+Version 0.4.2 (beta). Package folder: [`dcdh_plot/`](dcdh_plot/).
 
 Event-study plot after `did_multiplegt_dyn` (one event). Shows the effects and placebos with confidence intervals, and optionally the average total effect, the average placebo, p-values and more.
 
 `sdof(sample)`, `sdof(untreated)` and `sdof(nyt)` express the estimates in standard deviations of the outcome (all observations, untreated observations, or observations of groups that have not yet changed their treatment). Because `did_multiplegt_dyn` stores neither its variables nor its sample, the variables are given with `y()`, `treatment()`, `id()` and `time()`, and `sdif()` restricts the observations (for example to the groups marked by `save_sample`). `within` uses the standard deviation after removing group and time means. The command prints the standard deviation used.
 
-**This is a beta version and has not been extensively tested. Please check results against the `did_multiplegt_dyn` output and report problems via GitHub issues.**
+**This is a beta version. Please check results against the `did_multiplegt_dyn` output and report problems via GitHub issues.**
 
 ### Installation
 
@@ -191,7 +191,7 @@ Periods that could not be estimated appear as gaps. `shade` and `vline` cannot b
 
 ## did2s_plot
 
-Version 0.3.3 (beta). Package folder: [`did2s_plot/`](did2s_plot/).
+Version 0.3.4 (beta). Package folder: [`did2s_plot/`](did2s_plot/).
 
 Event-study plot after `did2s` (Butts and Gardner; two-stage difference-in-differences). Counterpart of `dcdh_plot` and `lpdid_plot` with the same layout, axis positions, defaults and options. Because `did2s` leaves the definition of the treatment variables to the user, `did2s_plot` identifies the event-study coefficients by name (see below).
 
@@ -252,11 +252,11 @@ The plot covers the longer of the two pre- and post-treatment windows; `showpre(
 
 ## lpdid_plot
 
-Version 0.2.0 (beta). Package folder: [`lpdid_plot/`](lpdid_plot/).
+Version 0.2.1 (beta). Package folder: [`lpdid_plot/`](lpdid_plot/).
 
 Event-study plot after `lpdid` (Busch and Girardi). Counterpart of `dcdh_plot` with the same layout, axis positions, defaults and options, so that figures from `lpdid` and `did_multiplegt_dyn` are directly comparable. Baseline at -1, `pre n` at -n, `tau k` at k (labeled k+1).
 
-**This is a beta version and has not been extensively tested. Please check results against the `lpdid` output and report problems via GitHub issues.**
+**This is a beta version. Please check results against the `lpdid` output and report problems via GitHub issues.**
 
 ### Installation
 

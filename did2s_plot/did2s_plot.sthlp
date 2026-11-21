@@ -1,5 +1,5 @@
 {smcl}
-{* *! version 0.3.3  12oct2026  Jerg Gutmann}{...}
+{* *! version 0.3.4  21nov2026  Jerg Gutmann}{...}
 {vieweralsosee "did2s" "help did2s"}{...}
 {vieweralsosee "dcdh_plot" "help dcdh_plot"}{...}
 {vieweralsosee "lpdid_plot" "help lpdid_plot"}{...}

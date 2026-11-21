@@ -1,5 +1,5 @@
 {smcl}
-{* *! version 0.2.0  11oct2026  Jerg Gutmann}{...}
+{* *! version 0.2.1  21nov2026  Jerg Gutmann}{...}
 {vieweralsosee "lpdid" "help lpdid"}{...}
 {vieweralsosee "lpdid_plot" "help lpdid_plot"}{...}
 {vieweralsosee "[G-2] graph twoway" "help twoway"}{...}

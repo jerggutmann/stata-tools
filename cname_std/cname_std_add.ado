@@ -1,4 +1,4 @@
-*! cname_std_add 0.2.3  12oct2026  Jerg Gutmann
+*! cname_std_add 0.2.4  21nov2026  Jerg Gutmann
 * Adds a new spelling to the personal dictionary cname_std_extra.csv (read automatically by cname_std)
 program define cname_std_add
     version 16.0
@@ -39,7 +39,11 @@ program define cname_std_add
         }
     }
 
-    if `"`file'"' == "" local file `"`c(sysdir_personal)'cname_std_extra.csv"'
+    if `"`file'"' == "" {
+        local file `"`c(sysdir_personal)'cname_std_extra.csv"'
+        * the PERSONAL folder does not exist in every installation
+        capture mkdir `"`c(sysdir_personal)'"'
+    }
     capture confirm file `"`file'"'
     local isnew = _rc != 0
     tempname fh
