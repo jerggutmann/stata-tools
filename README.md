@@ -18,7 +18,7 @@ All commands require Stata 16 or newer. The plot commands also require the estim
 
 ## cname_std
 
-Version 0.3.0 (beta). Package folder: [`cname_std/`](cname_std/).
+Version 0.3.1 (beta). Package folder: [`cname_std/`](cname_std/).
 
 Standardizes the spelling of countries and some frequently covered territories in a string variable. The primary purpose of this is preparing cross-country datasets for seamless merging. A dictionary of about 2,000 spellings (English, German, French, Spanish, and an own list of spellings and misspellings collected over years; plus the spellings known from `kountry`) is matched ignoring case, accents, punctuation, and spaces. Names that are not found are only trimmed and capitalized and are reported back to the user, so the dictionary can be extended step by step.
 

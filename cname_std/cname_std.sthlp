@@ -1,5 +1,5 @@
 {smcl}
-{* *! version 0.3.0  21nov2026  Jerg Gutmann}{...}
+{* *! version 0.3.1  23nov2026  Jerg Gutmann}{...}
 {vieweralsosee "cname_std_add" "help cname_std_add"}{...}
 {vieweralsosee "kountry" "help kountry"}{...}
 {viewerjumpto "Syntax" "cname_std##syntax"}{...}
