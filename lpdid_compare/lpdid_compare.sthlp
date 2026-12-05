@@ -1,5 +1,5 @@
 {smcl}
-{* *! version 0.1.0  21nov2026  Jerg Gutmann}{...}
+{* *! version 0.1.1  05dec2026  Jerg Gutmann}{...}
 {vieweralsosee "lpdid" "help lpdid"}{...}
 {vieweralsosee "lpdid_plot" "help lpdid_plot"}{...}
 {vieweralsosee "dcdh_compare" "help dcdh_compare"}{...}
@@ -218,7 +218,8 @@ The bands of the two models overlap and remain visible.{p_end}
 
 {phang}{opt nocaptions} suppresses the captions "pre-treatment" and "post-treatment".
 {opt precaption()} and {opt postcaption()} change their text.
-Unless you set {opt tpos()}, the captions are placed just above the top y-axis label.{p_end}
+Unless you set {opt tpos()}, the captions are placed just above the top y-axis label.
+If you add a {opt title()} or {opt subtitle()}, the y axis is extended upward so that the captions do not overlap it.{p_end}
 
 {phang}{opt ytitle(string)} and {opt xtitle(string)} add titles to the axes.
 By default, neither axis has a title.{p_end}

@@ -1,4 +1,4 @@
-*! csdid_event_plot 0.2.2  21nov2026  Jerg Gutmann
+*! csdid_event_plot 0.2.3  05dec2026  Jerg Gutmann
 *! Event-study plot after csdid (estat event); same layout as dcdh_plot, lpdid_plot and did2s_plot
 program define csdid_event_plot, rclass
 	version 16
@@ -520,6 +520,18 @@ program define csdid_event_plot, rclass
 	local ytitlecmd
 	if "`ytitle'" != "" local ytitlecmd title("`ytitle'", position(9) size(medium))
 
+	* a title or subtitle sits right above the plot region and would overlap the captions: make room for them inside it
+	local ysc
+	if "`nocaptions'" == "" {
+		local topt = lower(`"`options'"')
+		while ustrregexm(`"`topt'"', "\([^()]+\)") {
+			local topt = ustrregexrf(`"`topt'"', "\([^()]+\)", "()")
+		}
+		if ustrregexm(`"`topt'"', "(^|[ ,)])(ti|tit|titl|title|su|sub|subt|subti|subtit|subtitl|subtitle|t1title|t2title)\(") {
+			local ysc yscale(range(`=`tpos' + 0.06*max(`tpos' - `lo2', `step')'))
+		}
+	}
+
 
 	* optional note under the plot with p-values
 	local notecmd
@@ -538,7 +550,7 @@ program define csdid_event_plot, rclass
 		if "`nt'" != "" local notecmd note("`nt'", size(small))
 	}
 
-	twoway `plots', xtitle("`xtitle'") ytitle("") xlabel(`xlab') `captions' `texts' `xsc' ///
+	twoway `plots', xtitle("`xtitle'") ytitle("") xlabel(`xlab') `captions' `texts' `xsc' `ysc' ///
 		ylabel(`ylab', grid glcolor(gs14) glwidth(vthin)) ///
 		`legend' `ytitlecmd' `notecmd' `options'
 

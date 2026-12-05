@@ -1,4 +1,4 @@
-*! lpdid_compare 0.1.0  21nov2026  Jerg Gutmann
+*! lpdid_compare 0.1.1  05dec2026  Jerg Gutmann
 *! Runs two lpdid models and plots both event studies in the layout of lpdid_plot
 program define lpdid_compare, rclass
 	version 16
@@ -602,6 +602,18 @@ program define lpdid_compare, rclass
 	local ytitlecmd
 	if "`ytitle'" != "" local ytitlecmd title("`ytitle'", position(9) size(medium))
 
+	* a title or subtitle sits right above the plot region and would overlap the captions: make room for them inside it
+	local ysc
+	if "`nocaptions'" == "" {
+		local topt = lower(`"`options'"')
+		while ustrregexm(`"`topt'"', "\([^()]+\)") {
+			local topt = ustrregexrf(`"`topt'"', "\([^()]+\)", "()")
+		}
+		if ustrregexm(`"`topt'"', "(^|[ ,)])(ti|tit|titl|title|su|sub|subt|subti|subtit|subtitl|subtitle|t1title|t2title)\(") {
+			local ysc yscale(range(`=`tpos' + 0.06*max(`tpos' - `lo2', `step')'))
+		}
+	}
+
 	* optional note under the plot with p-values, one line per model
 	local notecmd
 	if "`pnote'" != "" {
@@ -626,7 +638,7 @@ program define lpdid_compare, rclass
 	local namecmd name(`stub'_compare, replace)
 	if `"`name'"' != "" local namecmd name(`name')
 
-	twoway `plots', xtitle("`xtitle'") ytitle("") xlabel(`xlab') `captions' `texts' `xsc' ///
+	twoway `plots', xtitle("`xtitle'") ytitle("") xlabel(`xlab') `captions' `texts' `xsc' `ysc' ///
 		ylabel(`ylab', grid glcolor(gs14) glwidth(vthin)) ///
 		`legend' `ytitlecmd' `notecmd' `namecmd' `options'
 

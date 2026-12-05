@@ -1,7 +1,7 @@
 v 3
 d lpdid_compare - Two lpdid models in one event-study plot
 d Jerg Gutmann
-d Version 0.1.0 (beta). Runs two lpdid estimations and plots both event studies in the layout of lpdid_plot; keeps the graphs and results of both models. Requires Stata 16 or newer and lpdid.
-d Distribution-Date: 20261121
+d Version 0.1.1 (beta). Runs two lpdid estimations and plots both event studies in the layout of lpdid_plot; keeps the graphs and results of both models. Requires Stata 16 or newer and lpdid.
+d Distribution-Date: 20261205
 f lpdid_compare.ado
 f lpdid_compare.sthlp

@@ -1,5 +1,5 @@
 {smcl}
-{* *! version 0.3.4  21nov2026  Jerg Gutmann}{...}
+{* *! version 0.3.5  05dec2026  Jerg Gutmann}{...}
 {vieweralsosee "did2s" "help did2s"}{...}
 {vieweralsosee "dcdh_plot" "help dcdh_plot"}{...}
 {vieweralsosee "lpdid_plot" "help lpdid_plot"}{...}
@@ -293,7 +293,8 @@ With two levels, the inner band is drawn with twice this opacity, up to 100.{p_e
 (with {opt after()}: "pre-treatment", "treatment" and "post-treatment").
 {opt precaption()} and {opt postcaption()} change the text of the first and second caption;
 {opt aftercaption()} changes the text of the third caption with {opt after()}.
-Unless you set {opt tpos()}, the captions are placed just above the top y-axis label.{p_end}
+Unless you set {opt tpos()}, the captions are placed just above the top y-axis label.
+If you add a {opt title()} or {opt subtitle()}, the y axis is extended upward so that the captions do not overlap it.{p_end}
 
 {phang}{opt nolegend} suppresses the legend.
 A legend is only drawn if {opt avg}, {opt avgpre} or {opt avgafter} is specified.

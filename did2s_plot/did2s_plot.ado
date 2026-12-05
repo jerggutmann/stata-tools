@@ -1,4 +1,4 @@
-*! did2s_plot 0.3.4  21nov2026  Jerg Gutmann
+*! did2s_plot 0.3.5  05dec2026  Jerg Gutmann
 *! Event-study plot after did2s; same layout as dcdh_plot and lpdid_plot; optional post-treatment block and standard-deviation units
 program define did2s_plot
 	version 16
@@ -717,6 +717,18 @@ program define did2s_plot
 	local ytitlecmd
 	if "`ytitle'" != "" local ytitlecmd title("`ytitle'", position(9) size(medium))
 
+	* a title or subtitle sits right above the plot region and would overlap the captions: make room for them inside it
+	local ysc
+	if "`nocaptions'" == "" {
+		local topt = lower(`"`options'"')
+		while ustrregexm(`"`topt'"', "\([^()]+\)") {
+			local topt = ustrregexrf(`"`topt'"', "\([^()]+\)", "()")
+		}
+		if ustrregexm(`"`topt'"', "(^|[ ,)])(ti|tit|titl|title|su|sub|subt|subti|subtit|subtitl|subtitle|t1title|t2title)\(") {
+			local ysc yscale(range(`=`tpos' + 0.06*max(`tpos' - `lo2', `step')'))
+		}
+	}
+
 
 	* optional note under the plot with p-values
 	local notecmd
@@ -741,7 +753,7 @@ program define did2s_plot
 		if "`nt'" != "" local notecmd note("`nt'", size(small))
 	}
 
-	twoway `plots', xtitle("`xtitle'") ytitle("") xlabel(`xlab') `captions' `texts' `xsc' ///
+	twoway `plots', xtitle("`xtitle'") ytitle("") xlabel(`xlab') `captions' `texts' `xsc' `ysc' ///
 		ylabel(`ylab', grid glcolor(gs14) glwidth(vthin)) ///
 		`legend' `ytitlecmd' `notecmd' `options'
 

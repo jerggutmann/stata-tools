@@ -1,5 +1,5 @@
 {smcl}
-{* *! version 0.2.2  21nov2026  Jerg Gutmann}{...}
+{* *! version 0.2.3  05dec2026  Jerg Gutmann}{...}
 {vieweralsosee "csdid" "help csdid"}{...}
 {vieweralsosee "dcdh_plot" "help dcdh_plot"}{...}
 {vieweralsosee "lpdid_plot" "help lpdid_plot"}{...}
@@ -231,7 +231,8 @@ With two levels, the inner band is drawn with twice this opacity, up to 100.{p_e
 
 {phang}{opt nocaptions} suppresses the captions "pre-treatment" and "post-treatment".
 {opt precaption()} and {opt postcaption()} change their text.
-Unless you set {opt tpos()}, the captions are placed just above the top y-axis label.{p_end}
+Unless you set {opt tpos()}, the captions are placed just above the top y-axis label.
+If you add a {opt title()} or {opt subtitle()}, the y axis is extended upward so that the captions do not overlap it.{p_end}
 
 {phang}{opt nolegend} suppresses the legend.
 A legend is only drawn if {opt avg} or {opt avgpre} is specified.

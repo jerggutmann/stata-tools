@@ -60,7 +60,7 @@ Spellings that are not recognized (marker==2) can be added to a personal diction
 
 ## csdid_event_plot
 
-Version 0.2.2 (beta). Package folder: [`csdid_event_plot/`](csdid_event_plot/).
+Version 0.2.3 (beta). Package folder: [`csdid_event_plot/`](csdid_event_plot/).
 
 Event-study plot after `csdid` (Callaway and Sant'Anna; Stata implementation by Rios-Avila, Sant'Anna and Callaway, written for version 1.81). Counterpart of `dcdh_plot`, `lpdid_plot` and `did2s_plot` with the same layout, axis positions, defaults and options. It plots the table of `estat event` (`Tm#`, `Tp#`, `Pre_avg`, `Post_avg`). The name differs from `csdid_plot`, which belongs to the `csdid` package itself and is not touched by this package.
 
@@ -91,7 +91,7 @@ Standard errors, confidence intervals and p-values are those of `estat event` (a
 
 ## dcdh_compare
 
-Version 0.3.0 (beta). Package folder: [`dcdh_compare/`](dcdh_compare/).
+Version 0.3.1 (beta). Package folder: [`dcdh_compare/`](dcdh_compare/).
 
 Runs two `did_multiplegt_dyn` estimations and draws both event studies in one plot with the layout and options of `dcdh_plot`. Each model is a complete `did_multiplegt_dyn` specification in parentheses, so the models can differ in outcome, treatment, sample, controls or options. The graphs of `did_multiplegt_dyn` are kept as `dc_m1` and `dc_m2`, the joint graph as `dc_compare`, and both results are stored with `estimates store` (`dc_m1`, `dc_m2`; model 1 is active afterwards).
 
@@ -116,7 +116,7 @@ The plot covers the longer of the two event-time ranges. Confidence intervals ar
 
 ## dcdh_plot
 
-Version 0.4.2 (beta). Package folder: [`dcdh_plot/`](dcdh_plot/).
+Version 0.4.3 (beta). Package folder: [`dcdh_plot/`](dcdh_plot/).
 
 Event-study plot after `did_multiplegt_dyn` (one event). Shows the effects and placebos with confidence intervals, and optionally the average total effect, the average placebo, p-values and more.
 
@@ -191,7 +191,7 @@ Periods that could not be estimated appear as gaps. `shade` and `vline` cannot b
 
 ## did2s_plot
 
-Version 0.3.4 (beta). Package folder: [`did2s_plot/`](did2s_plot/).
+Version 0.3.5 (beta). Package folder: [`did2s_plot/`](did2s_plot/).
 
 Event-study plot after `did2s` (Butts and Gardner; two-stage difference-in-differences). Counterpart of `dcdh_plot` and `lpdid_plot` with the same layout, axis positions, defaults and options. Because `did2s` leaves the definition of the treatment variables to the user, `did2s_plot` identifies the event-study coefficients by name (see below).
 
@@ -227,7 +227,7 @@ With dummy variables, `after(P#_treat)` adds a block of post-treatment dummies (
 
 ## lpdid_compare
 
-Version 0.1.0 (beta). Package folder: [`lpdid_compare/`](lpdid_compare/).
+Version 0.1.1 (beta). Package folder: [`lpdid_compare/`](lpdid_compare/).
 
 Runs two `lpdid` estimations and draws both event studies in one plot with the layout and options of `lpdid_plot` and `dcdh_compare`. Each model is a complete `lpdid` specification in parentheses, so the models can differ in outcome, treatment, sample, controls, windows or options. The graphs of `lpdid` are kept as `lp_m1` and `lp_m2`, the joint graph as `lp_compare`, and both results are stored with `estimates store` (`lp_m1`, `lp_m2`; model 1 is active afterwards).
 
@@ -252,7 +252,7 @@ The plot covers the longer of the two pre- and post-treatment windows; `showpre(
 
 ## lpdid_plot
 
-Version 0.2.1 (beta). Package folder: [`lpdid_plot/`](lpdid_plot/).
+Version 0.2.2 (beta). Package folder: [`lpdid_plot/`](lpdid_plot/).
 
 Event-study plot after `lpdid` (Busch and Girardi). Counterpart of `dcdh_plot` with the same layout, axis positions, defaults and options, so that figures from `lpdid` and `did_multiplegt_dyn` are directly comparable. Baseline at -1, `pre n` at -n, `tau k` at k (labeled k+1).
 

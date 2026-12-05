@@ -1,5 +1,5 @@
 {smcl}
-{* *! version 0.4.2  21nov2026  Jerg Gutmann}{...}
+{* *! version 0.4.3  05dec2026  Jerg Gutmann}{...}
 {vieweralsosee "did_multiplegt_dyn" "help did_multiplegt_dyn"}{...}
 {vieweralsosee "[G-2] graph twoway" "help twoway"}{...}
 {vieweralsosee "[G-2] graph export" "help graph_export"}{...}
@@ -224,7 +224,8 @@ With two levels, the inner band is drawn with twice this opacity, up to 100.{p_e
 
 {phang}{opt nocaptions} suppresses the captions "pre-treatment" and "post-treatment".
 {opt precaption()} and {opt postcaption()} change their text.
-Unless you set {opt tpos()}, the captions are placed just above the top y-axis label.{p_end}
+Unless you set {opt tpos()}, the captions are placed just above the top y-axis label.
+If you add a {opt title()} or {opt subtitle()}, the y axis is extended upward so that the captions do not overlap it.{p_end}
 
 {phang}{opt nolegend} suppresses the legend.
 A legend is only drawn if {opt avg} or {opt avgpre} is specified.
